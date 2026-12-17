@@ -66,7 +66,22 @@ app.register_blueprint(quota_bp)
 
 app.register_blueprint(quota_history_bp)
 
+# ============================================================
+# APPLICATION DATABASE INITIALIZATION
+# Compatible with Gunicorn / Render
+# ============================================================
 
+try:
+    init_database()
+    init_stage8_database()
+    init_quota_database()
+
+    print("[OK] Application database initialized.")
+
+except Exception as error:
+    print("[DATABASE INITIALIZATION ERROR]", error)
+    raise
+    
 # ============================================================
 # GLOBAL VARIABLES
 # ============================================================
